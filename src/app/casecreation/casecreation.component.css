@@ -1,0 +1,113 @@
+
+#drop-zone {
+  position: relative;
+}
+
+#drop-zone input {
+  position: absolute;
+  cursor: pointer;
+  left: 0px;
+  top: 0px;
+  opacity: 0;
+  width: 38px;
+}
+
+#filename {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.5em;
+}
+
+.table {
+  font-size: 15px;
+}
+
+/****************************************************/
+#myUL {
+  margin: 0;
+  padding: 0;
+}
+
+.treefolder ul {
+  list-style-type: none;
+  position: relative;
+}
+
+.treefolder ul li {
+  list-style-type: none;
+  font-size: 15px;
+  padding: 4px 0;
+  position: relative;
+}
+
+.treefolder ul li .caret {
+  border: none;
+}
+
+.caret {
+  cursor: pointer;
+  -webkit-user-select: none;
+  /* Safari 3.1+ */
+  -moz-user-select: none;
+  /* Firefox 2+ */
+  -ms-user-select: none;
+  /* IE 10+ */
+  user-select: none;
+}
+
+.caret::before {
+  content: "\f114";
+  font-family: 'FontAwesome';
+  color: #b32d2d;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.caret-down::before {
+  content: "\f115";
+  font-family: 'FontAwesome';
+}
+
+.nested {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+#myUL .caret {
+  display: initial;
+}
+
+.treefolder #drop-zone {
+  margin-left: 10px;
+}
+
+.list-group {
+  margin: 5px;
+}
+
+.treefolder .list-group a {
+  font-size: 14px;
+  color: #ff6000;
+  padding: 5px 15px;
+}
+
+.treefolder .btn {
+  padding: 0 5px;
+  font-size: 12px;
+}
+
+.treefolder .table-responsive {
+  border: none;
+}
+
+.treefolder .list-group-item {
+  overflow: hidden;
+}
+
+
+
+/****************************************************/

@@ -1,0 +1,124 @@
+<div class="content-wrapper">
+    <section class="content-header">
+      <h1 *ngIf="profilestatus=='N'"> Please update your profile by clicking Update profile from menu for further process<small> </small> </h1>
+      <ol class="breadcrumb">
+        <li><i class="fa fa-dashboard"></i> Dashboard </li>
+      </ol>
+    </section>
+
+    <section class="content">
+  
+        <div class="box-header with-border">
+          <div class="box-header-icon"><i class="fa fa-dashboard"></i> </div>
+            <h3 class="box-title">Today's Agenda</h3>
+        </div>
+
+        <div class="box-body"> 
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="box Tasksbox">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                    <div class="Tasks1"><span>0</span> <label><strong>Tasks due today</strong><br> <font>Updated an hour ago. </font> </label> 
+                            <button type="button" class="plusbox"> <i class="fa fa-plus" aria-hidden="true"></i>
+                            </button>  </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                     <div class="Tasks2"><label>You have no tasks due today</label></div>
+                            </div>
+                          </div>
+
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="box Tasksbox">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                            <div class="Tasks1"><span>0</span> <label><strong>Calendar Events</strong> <br> <font>Updated an hour ago. </font> </label> 
+                            <button type="button" class="plusbox"> <i class="fa fa-plus" aria-hidden="true"></i>
+                            </button>  </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                <div class="Tasks2"><label>You have no events scheduled for today</label></div>
+                            </div>
+                            
+                          </div>
+
+
+
+
+
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+   
+        <div class="box-body Hourlybox"> 
+            <div class="box">
+                <h1>Hourly Metrics for <span>xyz </span>  Billing Metrics for Firm </h1>
+            </div>
+        </div>
+
+        <div class="box-body bottom-height"> 
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-5 col-lg-5">
+                    <div class="box">
+                        <div class="Billablebox">
+                            <h6>Billable Hours Target</h6>
+                            <p> You haven't set up your billing target.</p>
+                            <button type="button" class="btn btn-primary">Set up your target</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-7 col-lg-7">
+
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="info-box"> <span class="info-box-icon bg-aqua scale"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
+                            <div class="info-box-content"> <span class="info-box-text">Draft Bills</span> <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a> </div>
+                          </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="info-box"> <span class="info-box-icon bg-red scale"><i class="fa fa-file-text" aria-hidden="true"></i></span>
+                            <div class="info-box-content"> <span class="info-box-text">Total in Draft</span> <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a> </div>
+                          </div>
+                        </div>
+                        <div class="clearfix visible-sm-block"></div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="info-box"> <span class="info-box-icon bg-green scale"><i class="fa fa-window-close-o" aria-hidden="true"></i></span>
+                            <div class="info-box-content"> <span class="info-box-text">Unpaid Bills</span> <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a> </div>
+                          </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="info-box"> <span class="info-box-icon bg-yellow scale"><i class="fa fa-times" aria-hidden="true"></i></span>
+                            <div class="info-box-content"> <span class="info-box-text">Total in Unpaid</span> <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a> </div>
+                          </div>
+                        </div>
+                        <div class="clearfix visible-sm-block"></div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="info-box"> <span class="info-box-icon bg-navy scale"><i class="fa fa-file-o" aria-hidden="true"></i></span>
+                            <div class="info-box-content"> <span class="info-box-text">Overdue Bills</span> <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a> </div>
+                          </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="info-box"> <span class="info-box-icon bg-purple scale"><i class="fa fa-file" aria-hidden="true"></i></span>
+                            <div class="info-box-content"> <span class="info-box-text">Total in Overdue</span> <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a> </div>
+                          </div>
+                        </div>
+                      </div>
+
+        
+                </div>
+
+                
+            </div>
+
+
+        </div>
+  
+    </section>
+  </div>

@@ -1,0 +1,94 @@
+<div class="content-wrapper">
+
+  <section class="content-header">
+    <h1> Case Management <small> </small> </h1>
+    <ol class="breadcrumb">
+      <li><i class="fa fa-user"></i> Case Management </li>
+    </ol>
+  </section>
+
+
+
+
+  <div class="content">
+    <div class="card-body box-info box-header">
+      <div class="row">
+        <!-- <div class="col-xs-6 col-sm-10 col-md-10 col-lg-10 "> </div> -->
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 rolebox1">
+          <a [routerLink]="['/casecreation']" routerLinkActive="router-link-active">
+            <button type="button" class="btn btn-primary pull-right Role">Create Case</button>
+          </a>
+
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="col-xs-12 col-sm-9 col-md-10 col-lg-10"></th>
+                  <th class="col-xs-12 col-sm-3 col-md-2 col-lg-2"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of userlist">
+                  <td> {{item.caseTitle}} </td>
+                  <td>
+                    <div class="pull-right">
+                      <a (click)="goToPage('case-view')" [routerLink]="['/case-view',item.userId,item.caseNo]"
+                        routerLinkActive="router-link-active">
+                        <button type="button" class="btn btn-primary"><i class="fa fa-eye"
+                            aria-hidden="true"></i></button>
+                      </a>
+                      <a (click)="goToPage('case-edit')" [routerLink]="['/case-edit',item.userId,item.caseNo]"
+                        routerLinkActive="router-link-active">
+                        <button type="button" class="btn btn-warning"><i class="fa fa-pencil-square-o"
+                            aria-hidden="true"></i></button>
+                      </a>
+
+
+
+                      <button type="button" class="btn btn-danger"><i class="fa fa-trash-o" aria-hidden="true"
+                          (click)="deleteCorfirmation(item.userId)" data-toggle="modal"
+                          data-target="#saveIntent"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+          <a [routerLink]="['/search']" routerLinkActive="router-link-active">
+            <button class="btn btn-primary pull-left Back1"> Back </button>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+  <!-- Modal start -->
+  <div class="modal fade in" id="saveIntent" role="dialog" *ngIf="modalDisplay">
+    <div class="modal-dialog">
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Confirm to deactivate</h4>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure to deactivate?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal" (click)="deleteData()">Yes</button>
+          <button type="button" class="btn btn-default" data-dismiss="modal">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal end -->
+</div>

@@ -1,0 +1,351 @@
+<div class="content-wrapper">
+  <!-- <section class="content-header">
+      <h1> Lawyer Profile <small></small> </h1> 
+      <ol class="breadcrumb">
+        <li><i class="fa fa-users" aria-hidden="true"></i>  Lawyer Profile</li>
+      </ol>
+    </section> -->
+  <section class="content">
+
+    <div class="box-header with-border">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="box-header-icon"><i class="fa fa-users" aria-hidden="true"></i></div>
+          <h3 class="box-title">Lawyer Profile</h3>
+        </div>
+        <!-- this.dataArr&&this.dataArr.emailId -->
+        <div class="col-md-6" *ngIf='dataArr&&dataArr.profilePicSrc'>
+          <img src="{{dataArr.profilePicSrc}}" alt="" class="img-thumbnail pull-right profile-pic" height="50px"
+            width="60px">
+        </div>
+      </div>
+
+
+    </div>
+
+    <div class="bottom-height">
+      <form [formGroup]="myform" *ngIf="myform" (ngSubmit)="ngSubmit();">
+        <div class="box-body">
+          <div class="box">
+            <div class="box-body">
+              <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Name <span>*</span></label>
+                    <input type="text" class="form-control" [attr.disabled]="viewMode" formControlName="firstName"
+                      placeholder="Enter name">
+                  </div>
+                  <small class="text-danger"
+                    *ngIf="myform.get('firstName').invalid && myform.get('firstName').touched">Please enter a first
+                    name</small>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Linkedin Profile Link</label>
+                    <input type="text" class="form-control" [attr.disabled]="viewMode"
+                      formControlName="linkedinProfileSrc" placeholder="Enter linkedin profile link">
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Phone no</label>
+                    <input type="text" class="form-control" [attr.disabled]="viewMode" formControlName="phoneNo"
+                      placeholder="Enter phone no">
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" [attr.disabled]="viewMode" formControlName="emailId"
+                      placeholder="Enter email">
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Residential Address<span>*</span></label>
+                    <textarea class="form-control" [attr.disabled]="viewMode" formControlName="lawyarResidenceAddress"
+                      rows="3" placeholder="Enter residential address"></textarea>
+                  </div>
+                  <small class="text-danger"
+                    *ngIf="myform.get('lawyarResidenceAddress').invalid && myform.get('lawyarResidenceAddress').touched">Please
+                    enter residential address.</small>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Office Address<span>*</span></label>
+                    <textarea class="form-control" [attr.disabled]="viewMode" rows="3"
+                      formControlName="lawyarRegisteredOfficeAddress" placeholder="Enter office address"></textarea>
+                  </div>
+                  <small class="text-danger"
+                    *ngIf="myform.get('lawyarRegisteredOfficeAddress').invalid && myform.get('lawyarRegisteredOfficeAddress').touched">Please
+                    enter residential office.</small>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Chember Address<span>*</span></label>
+                    <textarea class="form-control" [attr.disabled]="viewMode" rows="3"
+                      formControlName="lawyarChamberAddress" placeholder="Enter chamber address"></textarea>
+                  </div>
+                  <small class="text-danger"
+                    *ngIf="myform.get('lawyarChamberAddress').invalid && myform.get('lawyarChamberAddress').touched">Please
+                    enter chamber office.</small>
+                </div>
+
+                <!-- <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Pan Number</label>
+                    <input type="text" [attr.disabled]="viewMode" class="form-control" formControlName="panNoSrc"
+                      placeholder="Enter pan number">
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Aadhar Number</label>
+                    <input type="text" [attr.disabled]="viewMode" class="form-control" formControlName="aadharNoSrc"
+                      placeholder="Enter aadhar number">
+                  </div>
+                </div> -->
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Bar Council of India Id</label>
+                    <input type="text" class="form-control" formControlName="barCouncilOfIndiaId"
+                      placeholder="Enter bar council of india id">
+                  </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>State Bar Council Id</label>
+                    <input type="text" class="form-control" formControlName="stateBarCouncilId"
+                      placeholder="Enter state bar council id">
+                  </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Practice Areas</label>
+
+                    <ng-select class="form-controll" [virtualScroll]=true [items]="practiceArea" bindLabel="subArea"
+                      groupBy="mainArea" [multiple]="true" [closeOnSelect]="false" [selectableGroup]="true"
+                      [selectableGroupAsModel]="false" [compareWith]="compareAccounts"
+                      formControlName="lawyerPracticeAreas">
+
+                      <!-- <ng-template ng-optgroup-tmp let-item="item">
+                        {{item.mainArea || 'Unnamed group'}}
+                      </ng-template> -->
+
+
+                      <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                        <div class="ng-value" *ngFor="let item of items | slice:0:3">
+                          <span class="ng-value-label">
+                            {{item.subArea || 'Unnamed group'}}</span>
+                          <span class="ng-value-icon right" (click)="clear(item)" aria-hidden="true">×</span>
+                        </div>
+                        <div class="ng-value" *ngIf="items.length > 3">
+                          <span class="ng-value-label">{{items.length - 3}} more...</span>
+                        </div>
+                      </ng-template>
+
+
+
+                    </ng-select>
+
+                    <!-- <br>
+                                        <small>Selected: {{this.myform.get('lawyerPracticeAreas').value | json}}</small> -->
+                  </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Courts of Practice</label>
+                    <select class="form-control">
+                      <option>--select--</option>
+                      <option>option 1</option>
+                      <option>option 2</option>
+                      <option>option 3</option>
+                      <option>option 4</option>
+                      <option>option 5</option>
+                    </select>
+                  </div>
+                </div>
+                <div
+                  *ngIf="myform.get('userType').value=='lawyerassociate'||myform.get('userType').value=='lawyeroffcouncil'">
+                  <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                      <label>Designation</label>
+                      <input type="text" class="form-control" formControlName="memberDesignation"
+                        placeholder="Enter designation">
+                    </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                      <label>Bank Account Number (to be connected to the financial section)</label>
+                      <input type="text" class="form-control" formControlName="lawyerBankAccount"
+                        placeholder="Enter bank account number">
+                    </div>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                      <label>Bank Name</label>
+                      <input type="text" class="form-control" formControlName="lawyerBankName"
+                        placeholder="Enter bank name">
+                    </div>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                      <label>Bank Branch Name</label>
+                      <input type="text" class="form-control" formControlName="lawyerBankBranch"
+                        placeholder="Enter bank branch name">
+                    </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                      <label>Bank IFSC Code</label>
+                      <input type="text" class="form-control" formControlName="lawyerBankIfscCode"
+                        placeholder="Enter bank ifsc code">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                  <div class="form-group">
+                    <label>Upload Profile Photo</label>
+
+                    <input type="file" name="profilepic" (change)="handleFileInput($event.target.files,'profilepic')" />
+
+                    <small *ngIf='dataArr.profilePicSrc'><b>{{dataArr.profilePicSrc|fileName}}</b><br></small>
+                    <div id="drop-zone" class="btn btn-default" *ngIf='dataArr.profilePicSrc'>
+                      <div id="clickHere">
+                        <a href="{{dataArr.profilePicSrc}}" target="_blank" rel="noopener noreferrer"><i
+                            class="fa fa-eye"></i></a>
+                      </div>
+                    </div>
+                    <div id="drop-zone" class="btn btn-default" *ngIf='dataArr.profilePicSrc'>
+                      <div id="clickHere"><i class="fa fa-trash"></i>
+                        <input type="buton" name="delImg" />
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                  <div class="form-group">
+                    <label>Upload Adhar Card</label>
+
+                    <input type="file" name="aadhar" (change)="handleFileInput($event.target.files,'aadhar')" />
+                    <small *ngIf='dataArr.aadharNoSrc'><b>{{dataArr.aadharNoSrc|fileName}}</b></small><br>
+                    <div id="drop-zone" class="btn btn-default" *ngIf='dataArr.aadharNoSrc'>
+                      <div id="clickHere">
+                        <a href="{{dataArr.aadharNoSrc}}" target="_blank" rel="noopener noreferrer"><i
+                            class="fa fa-eye"></i></a>
+                      </div>
+                    </div>
+                    <div id="drop-zone" class="btn btn-default" *ngIf='dataArr.aadharNoSrc'>
+                      <div id="clickHere"><i class="fa fa-trash"></i>
+                        <input type="buton" name="delImg" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+                  <div class="form-group">
+                    <label>Upload PAN Card </label>
+
+                    <input type="file" name="pan" (change)="handleFileInput($event.target.files,'pan')" />
+                    <small *ngIf='dataArr.panNoSrc'><b>{{dataArr.panNoSrc|fileName}}</b><br></small>
+                    <div id="drop-zone" class="btn btn-default" *ngIf='dataArr.panNoSrc'>
+                      <div id="clickHere">
+                        <a href="{{dataArr.panNoSrc}}" target="_blank" rel="noopener noreferrer"><i
+                            class="fa fa-eye"></i></a>
+                      </div>
+                    </div>
+                    <div id="drop-zone" class="btn btn-default" *ngIf='dataArr.panNoSrc'>
+                      <div id="clickHere"><i class="fa fa-trash"></i>
+                        <input type="buton" name="delImg" />
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+
+
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                  <div class="form-group top-height">
+                    <button type="button" (click)="saveIntentCorfirmation()" class="btn btn-primary pull-right"
+                      data-toggle="modal" data-target="#saveIntent">Save</button>
+                  </div>
+                </div>
+
+              </div>
+
+
+
+            </div>
+          </div>
+        </div>
+      </form>
+
+
+      <div class="box-body" id="resultsection" *ngIf="resultShow!=undefined">
+        <div class="box">
+          <div class="box-body">
+            <!-- Resullt section start -->
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="form-group">
+
+                  <div class="card-header1" for="staticEmail">
+                    <b>Result Section :</b>
+                  </div>
+                  <div class="card-header2">
+                    <i class="mdi mdi-check-circle"></i>
+                    <b> {{resultShow}} {{statusCode}}
+                      <a class="view-more" (click)="showOutput()">{{btnShow}}</a>
+                    </b>
+                  </div>
+                  <ng-container *ngIf="resultBtnShow">
+                    <div class="card-body2">
+                      <h5>Output</h5>
+                      <p>{{mydata.responseMessage}} </p>
+                    </div>
+                  </ng-container>
+
+                </div>
+              </div>
+            </div>
+            <!-- Result section end -->
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+  </section>
+  <!-- Modal section end -->
+  <div class="modal fade in" id="saveIntent" role="dialog" *ngIf="modalDisplay">
+    <div class="modal-dialog">
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Confirm to Submit</h4>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure to submit?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal" (click)="saveAllData()">Yes</button>
+          <button type="button" class="btn btn-default" data-dismiss="modal">No</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <!-- Modal section end -->
+</div>

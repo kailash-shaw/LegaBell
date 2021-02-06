@@ -1,0 +1,45 @@
+export interface LawyerProfileSchema {
+    userId: string,
+    emailId: string,
+    phoneNo: string,
+    firstName: string,
+    lastName: string,
+    lawyarResidenceAddress: string,
+    lawyarRegisteredOfficeAddress: string,
+    lawyarChamberAddress: string,
+    panNoSrc: string,
+    aadharNoSrc: string,
+    profilePicSrc: string,
+    barCouncilOfIndiaId: string,
+    stateBarCouncilId: string,
+    lawyerPracticeAreas: string,
+    lawyerCourtsOfPractice: string,
+    linkedinProfileSrc: string,
+    lawyerBankBranch: string,
+    lawyerBankAccount: string,
+    lawyerBankIfscCode: string,
+    lawyerBankName: string,
+    memberDesignation: string,
+
+}
+
+export interface ClientProfileSchema {
+    userId: string,
+    emailId: string,
+    phoneNo: string,
+    userType: string,
+    firstName: string,
+    lastName: string,
+    addressOffice: string,
+    addressResidence: string,
+    profession: string,
+    panNo: string,
+    aadharNo: string,
+    profilePicSrc: string,
+    linkedinProfileSrc: string,
+    ccDesignation: string,
+    chRegisteredOffice: string,
+    chBranchOffice: string,
+    chWebsite: string
+}
+

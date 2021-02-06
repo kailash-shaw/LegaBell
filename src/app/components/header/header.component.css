@@ -1,0 +1,21 @@
+body {
+	padding: 0px 0px;
+	margin: 0px;
+}
+.clear {
+	font-size: 0;
+	line-height: 0;
+	clear: both;
+}
+a:hover, a:focus {
+	outline: none;
+	text-decoration: none;
+}
+*, *::before, *::after {
+	outline: none !important;
+}
+
+
+
+
+

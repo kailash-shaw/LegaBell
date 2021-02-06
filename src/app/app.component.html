@@ -1,0 +1,15 @@
+<body class="hold-transition skin-blue sidebar-mini">
+  <div class="wrapper">
+
+<!-- header -->
+<app-header *ngIf="sidebar"></app-header>
+
+<!-- routes will be rendered here -->
+<router-outlet></router-outlet> 
+  <!-- Bind to showLoadingIndicator property in the component class -->
+  <!-- <div *ngIf="showLoadingIndicator" class="spinner"></div> -->
+  
+<!-- footer -->
+<app-footer *ngIf="footer"></app-footer>
+
+</div>

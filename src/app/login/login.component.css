@@ -1,0 +1,288 @@
+.login-page {
+	padding: o;
+	margin: o auto;
+}
+.login-page {
+	padding: 0;
+	margin: 0 auto;
+	background: url(../../assets/images/bg.jpg) top no-repeat;
+	height: 100vh;
+	width: 100%;
+	background-size: cover;
+}
+.login_box {
+	max-width: 500px;
+	padding:15px;
+	box-shadow: 0 2px 16px 0 rgba(0, 0, 0, .1);
+	background: #fff;
+	margin: 150px auto 30px;
+	border-radius: 10px;
+	max-width: 500px;
+}
+.login-logo {
+	padding: 0;
+	margin: 0 auto 10px;
+	width: 100px;
+}
+.login-logo img {
+	padding: 0;
+	margin: 0 auto 0;
+	width: 100%;
+}
+.col-xs-8 {
+	width: 66.66666667%;
+	padding-right: 15px;
+	padding-left: 15px;
+}
+.col-xs-4 {
+	width: 33.33333333%;
+	padding-right: 15px;
+	padding-left: 15px;
+}
+body {
+	padding: 0px 0px;
+	margin: 0px;
+}
+.clear {
+	font-size: 0;
+	line-height: 0;
+	clear: both;
+}
+a:hover, a:focus {
+	outline: none;
+	text-decoration: none;
+}
+*, *::before, *::after {
+	outline: none !important;
+}
+.headersection {
+	margin: 0 auto;
+	width: 100%;
+	min-height: 53px;
+	background: #fff;
+	padding: 0;
+	position: fixed;
+	top: 0;
+	z-index: 99;
+	box-shadow: 0 5px 15px 0 rgba(0, 0, 0, .377);
+}
+.logobox2 {
+	width: 68px;
+	padding: 0;
+	margin: 5px 0;
+}
+.logobox2 img {
+	padding: 0;
+	margin: 0;
+	width: 100%;
+}
+
+.headersection h1{
+	padding:20px 15px;
+	margin: 0;
+	text-align: right;
+	font-size:30px;
+	font-weight: 400;
+	color: #683e00;
+}
+
+
+.logobox {
+	padding: 10px 0 0 0;
+	margin: 0 auto;
+	width: 125px;
+	float: left;
+}
+.logobox img {
+	padding: 0;
+	margin: 0;
+	width: 100%;
+}
+.menusection {
+	float: right;
+	padding-right: 15px;
+	padding-left: 15px;
+	padding-top: 5px;
+	width: 88%;
+	margin: 0 auto;
+}
+.login_box .checkbox{
+	margin-left: 20px;
+}
+
+
+.footersection {
+	padding: 0;
+	margin: 0 auto;
+	width: 100%;
+	background: #693f01;
+	position: fixed;
+	bottom: 0;
+	z-index:999;
+}
+.footersection p {
+	padding: 15px 0;
+	margin: 0 auto;
+	color: #ffffff;
+	text-align: center;
+}
+.footersection p a {
+	color: #ffffff;
+}
+
+.menusection h6{
+	padding: 8px;
+	margin: 0;
+	font-size: 24px;
+	text-align: right;
+	font-weight: bold;
+	color: #00376d;
+
+}
+
+.login-box-body hr {
+	margin-top: 10px;
+	margin-bottom: 10px;
+	border: 0;
+	border-top: 1px solid #c55821;
+}
+
+.login-box-body label {
+	color:#b32d2d;;
+}
+
+.has-feedback label ~ .form-control-feedback {
+	top: 30px;
+	color:#683e00;
+}
+
+.login-box-body .modalbox2 {
+	float:right;
+	
+}
+
+.footersection p a{
+	color: #f17714;
+}
+.footersection p a:hover{
+	color: #ffffff;
+}
+
+.SignSubmit label{
+	display: inherit;
+}
+
+.modal-dialog h4{
+	color: #b32d2d;
+}
+
+.modal-dialog label{
+	color: #b32d2d;
+}
+.glyphicon, .input-group .input-group-addon{
+	color:#683e00 ;
+}
+.gap1{
+	min-height:64px;
+}
+
+.Modalbox1 .modal-body{
+	padding: 20px 70px;
+}
+
+.Modalbox1 .radio {
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+
+
+
+@media all and (max-width: 812px) {}
+
+
+
+/********************@media only screen and (min-width:200px) and (max-width:767px)********************/
+@media only screen and (min-width:200px) and (max-width:767px) {
+	.login_box{
+		margin-top: 60px;
+	}
+	.logobox2{
+		width: 80px;
+		position: relative;
+		top: 0;
+		left: 0;
+		right: 0;
+	}
+
+	.logobox2 {
+		width: 67px;
+		position: relative;
+		top: 0;
+		left: 0;
+		padding: 0;
+		margin: 10px auto;
+		right: 0;
+	}
+
+	.headersection ,.footersection{
+		position: relative;
+		
+
+	}
+
+	.menusection{
+		float: none;
+		width: 100%;
+		
+	}
+	.logobox2 {
+		margin: 0 auto;
+
+	}
+	.headersection h1 {
+		padding: 0 0 10px 0;
+		text-align: center;
+
+	}
+
+	.login-box-body .modalbox1,
+	.login-box-body .modalbox2 {
+		float: none;
+		margin: 5px auto;
+		display: inherit;
+		
+	}
+
+}
+/********************@media only screen and (min-width:200px) and (max-width:767px)********************/
+/********************@media only screen and (min-width:768px) and (max-width:991px)********************/
+@media only screen and (min-width:768px) and (max-width:1024px) {
+	.headersection {
+		position: relative;
+	}
+	.logobox {
+		margin-bottom: 10px;
+		float: none;
+	}
+	.menusection {
+		float: none;
+		padding: 0;
+		width: 100%;
+	}
+}
+@media only screen and (min-width:768px) and (max-width:1024px) and (orientation:portrait) {
+	.login_box {
+		margin-top:30%;
+	}
+}
+@media only screen and (min-width:768px) and (max-width:1024px) and (orientation:landscape) {}
+/********************@media only screen and (min-width:768px) and (max-width:991px)********************/
+/********************@media only screen and (min-width:992px) and (max-width:1023px)********************/
+@media only screen and (min-width:992px) and (max-width:1023px) {}
+/********************@media only screen and (min-width:992px) and (max-width:1023px)********************/
+/********************@media only screen and (min-width:1024px) and (max-width:1200px)********************/
+@media only screen and (min-width:1024px) and (max-width:1200px) {}
+/********************@media only screen and (min-width:1024px) and (max-width:1200px)********************/
+/********************@media only screen and (min-width:1201px)********************/
+@media only screen and (min-width:1201px) {}
+/********************@media only screen and (min-width:1201px)********************/

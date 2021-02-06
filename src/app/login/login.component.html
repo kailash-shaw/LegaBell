@@ -1,0 +1,267 @@
+<section class="headersection">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+
+        <div class="logobox2">
+          <a href="http://legalbell.in/" target="_blank"><img src="assets/images/logo.png" alt=""></a>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+        <h1>Legalbell</h1>
+
+      </div>
+
+
+
+    </div>
+  </div>
+</section>
+
+<section class="login-page">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-xs-12 col-sm-6 col-md-7 col-lg-7"> </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-5 col-lg-5">
+        <div class="login_box">
+          <div class="login-box-body">
+            <!-- <div class="login-logo"> <a href="#"><img src="../../assets/images/GVSU_logo.png" alt=""></a> </div> -->
+            <form [formGroup]="loginForm">
+              <div class="form-group has-feedback">
+                <label>Username</label>
+
+                <input type="text" class="form-control" placeholder="UserName" formControlName="loginUserName">
+                <!-- <span class="glyphicon glyphicon-lock form-control-feedback"></span> -->
+
+                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+
+
+
+                <small class="text-danger"
+                  *ngIf="loginForm.controls.loginUserName.hasError('required') && ( loginForm.controls.loginUserName.dirty || loginForm.controls.loginUserName.touched || (!loginForm.controls.loginUserName.valid && submittedForlogin))">This
+                  field is required.</small>
+
+              </div>
+
+              <div class="form-group has-feedback">
+                <label>Password</label>
+                <input type="password" class="form-control" placeholder="Password" formControlName="loginPwd">
+                <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                <small class="text-danger"
+                  *ngIf="loginForm.controls.loginPwd.hasError('required') && ( loginForm.controls.loginPwd.dirty || loginForm.controls.loginPwd.touched || (!loginForm.controls.loginPwd.valid && submittedForlogin))">This
+                  field is required.</small>
+
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="checkbox icheck checkbox2">
+                    <label>
+                      <input type="checkbox">
+                      Remember Me </label>
+                  </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <button type="submit" (click)='loginForward()' class="btn btn-primary btn-block btn-flat">Log
+                    In</button>
+                </div>
+                <!-- <div class="card-body box-info" *ngIf="mes1!=''||mes!=''" style="margin-top: 15px;">
+               
+                  <span style="color: green;font-weight: bold;font-size: 18px;" *ngIf="mes!=''">&nbsp; {{mes}}</span>
+                  <span style="color: red;font-weight: bold;font-size: 18px;" *ngIf="mes1!=''">&nbsp; {{mes1}}</span>
+        
+                  
+              </div> -->
+
+              </div>
+
+              <hr>
+              <div class="row">
+
+
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <button type="button" class="btn btn-primary modalbox1 " data-toggle="modal" data-target="#myModal">
+                    Forgot your password?</button>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <button type="button" class="btn btn-primary modalbox2 " data-toggle="modal"
+                    data-target="#myModa2">Signup</button>
+                </div>
+
+
+              </div>
+
+
+
+
+
+              <div class="card-body box-info" *ngIf=" mes1!=''" style="margin-top: 15px;">
+
+                <span style="color: green;font-weight: bold;font-size: 18px;" *ngIf="mes!=''">&nbsp; {{mes}}</span>
+                <span style="color: red;font-weight: bold;font-size: 18px;" *ngIf="mes1!=''">&nbsp; {{mes1}}</span>
+
+
+              </div>
+
+
+
+            </form>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" role="dialog" *ngIf="mailsent">
+  <div class="modal-dialog">
+
+    <!-- Modal content-->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Forgot your password? </h4>
+      </div>
+      <div class="modal-body">
+        <p>Please provide your registered email address.</p>
+
+        <div class="form-group input-group">
+          <span class="input-group-addon">
+            @
+          </span>
+          <input class="form-control" placeholder="Email" name="email" [(ngModel)]="mailid" type="email" required="">
+        </div>
+        <button [disabled]="viewMode==true" type="submit" (click)="sendMail()" class="btn btn-primary">
+          Continue
+        </button>
+
+        <div class="card-body box-info" *ngIf="mes1!=''||mes!=''" style="margin-top: 15px;">
+
+          <span style="color: green;font-weight: bold;font-size: 18px;" *ngIf="mes!=''">&nbsp; {{mes}}</span>
+          <span style="color: red;font-weight: bold;font-size: 18px;" *ngIf="mes1!=''">&nbsp; {{mes1}}</span>
+
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal" (click)="modalclose()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal -->
+<div id="myModa2" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+
+    <!-- Modal content-->
+    <div class="modal-content Modalbox1">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Sign In</h4>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              <label>Name </label>
+              <input type="text" class="form-control" [(ngModel)]="firstname" placeholder="Name">
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              <label>Email </label>
+              <input type="email" class="form-control" [(ngModel)]="mailid" placeholder="Email">
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              <label>Phone </label>
+              <input type="tel" class="form-control" [(ngModel)]="phoneno" placeholder="Phone">
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              <label><b>Registered as:</b> </label>
+
+              <!-- <span class="check1" *ngFor="let userT of userTypeArr">
+        <input type="radio" style="width: unset;" [checked]="userType===userT"  name="userType" [value]="userT">&nbsp;{{userT}}&nbsp;&nbsp;
+       </span> -->
+
+
+
+              <span class="radio check1" *ngFor="let userT of userTypeArr">
+                <label><input type="radio" style="width: unset;" [checked]="userType===userT" name="userType" (change)="chageuser(userT)"
+                    >&nbsp;{{userT}} </label>
+              </span>
+
+              <!-- <span class="radio check1">
+          <label> <input type="radio" style="width: unset;" [checked]="userType===userT"  name="userType" [value]="userT">Registration as a Client  </label>  
+        </span> -->
+
+
+
+
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="form-group">
+              <button type="submit" (click)="registration()" class="btn btn-primary">Submit</button>
+            </div>
+          </div>
+
+         
+        </div>
+
+
+      </div>
+      <div class="card-body box-info" *ngIf="mes1!=''||mes!=''" style="margin-top: 15px;">
+
+        <span style="color: green;font-weight: bold;font-size: 18px;" *ngIf="mes!=''">&nbsp; {{mes}}</span>
+        <span style="color: red;font-weight: bold;font-size: 18px;" *ngIf="mes1!=''">&nbsp; {{mes1}}</span>
+
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="modalclose()" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+<section class="footersection">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <p> &copy; Copyright 2020, <a href="http://www.aingeniousglobal.com/" target="_blank">Aingeniousglobal</a> All
+          Rights Reserved
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

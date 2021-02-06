@@ -1,0 +1,30 @@
+.box-info{
+    margin-bottom: 90px;
+}
+.form-group label span{
+    color: #ff0000;
+
+}
+
+.form-group textarea{
+    max-width: 486px;
+    height: 70px;
+}
+
+#drop-zone {
+	position: relative;
+}
+#drop-zone input {
+	position: absolute;
+	cursor: pointer;
+	left: 0px;
+	top: 0px;
+	opacity: 0;
+}
+
+#filename {
+	margin-top: 10px;
+	margin-bottom: 10px;
+	font-size: 14px;
+	line-height: 1.5em;
+}

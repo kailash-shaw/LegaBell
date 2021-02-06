@@ -1,0 +1,199 @@
+
+.Tasksbox label{
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.Tasksbox font{
+    font-size: 10px;
+    display: inline-block;
+}
+
+.Tasksbox strong{
+    display: inline-block;
+}
+
+
+.Tasksbox .Tasks1{
+    padding: 10px 0;
+    margin: 0;
+    font-size: 15px;
+    text-align: center;
+}
+.Tasksbox .Tasks1 span{
+    font-size:30px;
+    font-weight: bold;
+    padding: 0 10px 0 0px;
+}
+.Tasksbox .Tasks2{
+    padding: 10px 0;
+    margin: 0;
+    font-size: 13px;
+    text-align: center;
+}
+.plusbox{
+    border: none;
+    background: none;
+    color:#339931;
+}
+.Hourlybox h1{
+    padding: 15px;
+    margin: 0;
+    font-size: 15px;
+}
+.Hourlybox h1 span{
+    font-weight: bold;
+   
+}
+
+.Billablebox{
+    text-align: center;
+    min-height:300px;
+    padding-top: 20%;
+
+}
+
+.Billablebox h6{
+    padding: 15px 0;
+    margin: 0;
+    font-size: 15px;
+}
+
+.info-box-text{
+    font-weight: bold;
+}
+
+.info-box{
+    -webkit-border-radius: 6px;
+	-moz-border-radius: 6px;
+	border-radius: 6px;
+	border: none;
+	-webkit-box-shadow: 0px 1px 4px 0px rgba(0,0,0,0.14);
+	-moz-box-shadow: 0px 1px 4px 0px rgba(0,0,0,0.14);
+	box-shadow: 0px 1px 4px 0px rgba(0,0,0,0.14);
+}
+
+.bg-aqua {
+background: rgba(73,155,234,1);
+background: -moz-linear-gradient(top, rgba(73,155,234,1) 0%, rgba(32,124,229,1) 50%, rgba(9,86,168,1) 100%);
+background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(73,155,234,1)), color-stop(50%, rgba(32,124,229,1)), color-stop(100%, rgba(9,86,168,1)));
+background: -webkit-linear-gradient(top, rgba(73,155,234,1) 0%, rgba(32,124,229,1) 50%, rgba(9,86,168,1) 100%);
+background: -o-linear-gradient(top, rgba(73,155,234,1) 0%, rgba(32,124,229,1) 50%, rgba(9,86,168,1) 100%);
+background: -ms-linear-gradient(top, rgba(73,155,234,1) 0%, rgba(32,124,229,1) 50%, rgba(9,86,168,1) 100%);
+background: linear-gradient(to bottom, rgba(73,155,234,1) 0%, rgba(32,124,229,1) 50%, rgba(9,86,168,1) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#499bea', endColorstr='#0956a8', GradientType=0 );
+
+}
+
+
+.bg-red{
+    background: rgba(255,21,0,1);
+    background: -moz-linear-gradient(top, rgba(255,21,0,1) 0%, rgba(214,59,45,1) 50%, rgba(133,27,20,1) 100%);
+    background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(255,21,0,1)), color-stop(50%, rgba(214,59,45,1)), color-stop(100%, rgba(133,27,20,1)));
+    background: -webkit-linear-gradient(top, rgba(255,21,0,1) 0%, rgba(214,59,45,1) 50%, rgba(133,27,20,1) 100%);
+    background: -o-linear-gradient(top, rgba(255,21,0,1) 0%, rgba(214,59,45,1) 50%, rgba(133,27,20,1) 100%);
+    background: -ms-linear-gradient(top, rgba(255,21,0,1) 0%, rgba(214,59,45,1) 50%, rgba(133,27,20,1) 100%);
+    background: linear-gradient(to bottom, rgba(255,21,0,1) 0%, rgba(214,59,45,1) 50%, rgba(133,27,20,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ff1500', endColorstr='#851b14', GradientType=0 );
+    
+}
+
+.bg-green {
+    background: rgba(0,166,91,1);
+    background: -moz-linear-gradient(top, rgba(0,166,91,1) 0%, rgba(35,135,88,1) 50%, rgba(31,59,8,1) 100%);
+    background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(0,166,91,1)), color-stop(50%, rgba(35,135,88,1)), color-stop(100%, rgba(31,59,8,1)));
+    background: -webkit-linear-gradient(top, rgba(0,166,91,1) 0%, rgba(35,135,88,1) 50%, rgba(31,59,8,1) 100%);
+    background: -o-linear-gradient(top, rgba(0,166,91,1) 0%, rgba(35,135,88,1) 50%, rgba(31,59,8,1) 100%);
+    background: -ms-linear-gradient(top, rgba(0,166,91,1) 0%, rgba(35,135,88,1) 50%, rgba(31,59,8,1) 100%);
+    background: linear-gradient(to bottom, rgba(0,166,91,1) 0%, rgba(35,135,88,1) 50%, rgba(31,59,8,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00a65b', endColorstr='#1f3b08', GradientType=0 );
+    
+}
+
+.bg-yellow {
+    background: rgba(255,157,0,1);
+    background: -moz-linear-gradient(top, rgba(255,157,0,1) 0%, rgba(232,157,65,1) 50%, rgba(194,107,0,1) 100%);
+    background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(255,157,0,1)), color-stop(50%, rgba(232,157,65,1)), color-stop(100%, rgba(194,107,0,1)));
+    background: -webkit-linear-gradient(top, rgba(255,157,0,1) 0%, rgba(232,157,65,1) 50%, rgba(194,107,0,1) 100%);
+    background: -o-linear-gradient(top, rgba(255,157,0,1) 0%, rgba(232,157,65,1) 50%, rgba(194,107,0,1) 100%);
+    background: -ms-linear-gradient(top, rgba(255,157,0,1) 0%, rgba(232,157,65,1) 50%, rgba(194,107,0,1) 100%);
+    background: linear-gradient(to bottom, rgba(255,157,0,1) 0%, rgba(232,157,65,1) 50%, rgba(194,107,0,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ff9d00', endColorstr='#c26b00', GradientType=0 );
+    
+}
+.bg-navy {
+    background: rgba(7,176,198,1);
+    background: -moz-linear-gradient(top, rgba(7,176,198,1) 0%, rgba(32,147,158,1) 50%, rgba(6,88,97,1) 100%);
+    background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(7,176,198,1)), color-stop(50%, rgba(32,147,158,1)), color-stop(100%, rgba(6,88,97,1)));
+    background: -webkit-linear-gradient(top, rgba(7,176,198,1) 0%, rgba(32,147,158,1) 50%, rgba(6,88,97,1) 100%);
+    background: -o-linear-gradient(top, rgba(7,176,198,1) 0%, rgba(32,147,158,1) 50%, rgba(6,88,97,1) 100%);
+    background: -ms-linear-gradient(top, rgba(7,176,198,1) 0%, rgba(32,147,158,1) 50%, rgba(6,88,97,1) 100%);
+    background: linear-gradient(to bottom, rgba(7,176,198,1) 0%, rgba(32,147,158,1) 50%, rgba(6,88,97,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#07b0c6', endColorstr='#065861', GradientType=0 );
+
+}
+.bg-purple {
+    background: rgba(96,92,168,1);
+    background: -moz-linear-gradient(top, rgba(96,92,168,1) 0%, rgba(79,73,191,1) 51%, rgba(33,30,89,1) 100%);
+    background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(96,92,168,1)), color-stop(51%, rgba(79,73,191,1)), color-stop(100%, rgba(33,30,89,1)));
+    background: -webkit-linear-gradient(top, rgba(96,92,168,1) 0%, rgba(79,73,191,1) 51%, rgba(33,30,89,1) 100%);
+    background: -o-linear-gradient(top, rgba(96,92,168,1) 0%, rgba(79,73,191,1) 51%, rgba(33,30,89,1) 100%);
+    background: -ms-linear-gradient(top, rgba(96,92,168,1) 0%, rgba(79,73,191,1) 51%, rgba(33,30,89,1) 100%);
+    background: linear-gradient(to bottom, rgba(96,92,168,1) 0%, rgba(79,73,191,1) 51%, rgba(33,30,89,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#605ca8', endColorstr='#211e59', GradientType=0 );
+
+}
+.scale {
+	-webkit-transition: all .5s ease 0s;
+	-moz-transition: all .5s ease 0s;
+	-o-transition: all .5s ease 0s;
+    transition: all .5s ease 0s;
+}
+
+
+.scale:hover {
+	cursor: pointer;
+	-webkit-transform: scale(1.2);
+	-moz-transform: scale(1.2);
+	-o-transform: scale(1.2);
+	-ms-transform: scale(1.2);
+	transform: scale(1.2);
+}
+
+
+
+
+
+/********************@media only screen and (min-width:200px) and (max-width:767px)********************/
+@media only screen and (min-width:200px) and (max-width:767px) {
+    .Billablebox{
+        min-height:100px;
+        padding: 15px;
+    }
+
+}
+@media only screen and (min-width:768px) and (max-width:1024px) and (orientation:portrait) {}
+@media only screen and (min-width:200px) and (max-width:767px) and (orientation:landscape) {}
+/********************@media only screen and (min-width:200px) and (max-width:767px)********************/
+/********************@media only screen and (min-width:768px) and (max-width:991px)********************/
+@media only screen and (min-width:768px) and (max-width:1024px) {}
+@media only screen and (min-width:768px) and (max-width:1024px) and (orientation:portrait) {
+    .Billablebox{
+        min-height:100px;
+        padding: 15px;
+    }
+
+
+
+}
+@media only screen and (min-width:768px) and (max-width:1024px) and (orientation:landscape) {}
+/********************@media only screen and (min-width:768px) and (max-width:991px)********************/
+/********************@media only screen and (min-width:992px) and (max-width:1023px)********************/
+@media only screen and (min-width:992px) and (max-width:1023px) {}
+/********************@media only screen and (min-width:992px) and (max-width:1023px)********************/
+/********************@media only screen and (min-width:1024px) and (max-width:1200px)********************/
+@media only screen and (min-width:1024px) and (max-width:1200px) {}
+/********************@media only screen and (min-width:1024px) and (max-width:1200px)********************/
+/********************@media only screen and (min-width:1201px)********************/
+@media only screen and (min-width:1201px) {}
+/********************@media only screen and (min-width:1201px)********************/

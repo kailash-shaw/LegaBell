@@ -1,0 +1,1070 @@
+<div class="content-wrapper">
+
+  <section class="content">
+    <div class="box-header with-border">
+      <div class="box-header-icon"><i class="fa fa-calendar-check-o" aria-hidden="true"></i> </div>
+      <h3 class="box-title">Case Creation</h3>
+    </div>
+
+
+    <form [formGroup]="caseForm">
+      <div class="box-body">
+        <div class="box">
+          <div class="box-body box-header">
+            <div class="row">
+              <div class="col-xs-12 col-sm-12 col-md-3 col-lg-2">
+                <h3 class="box-title">Client Name: </h3>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                <select name="selectedQuantity" id="aantal" class="form-control" formControlName="userId"
+                  [attr.disabled]="viewMode ? '' : null">
+                  <option value=""><strong>select name</strong></option>
+                  <option *ngFor="let opt of clientName" [value]="opt.userId">
+                    <strong>{{opt.firstName}} {{opt.lastName}}</strong>
+                  </option>
+                </select>
+                <small class="text-danger" *ngIf="caseForm.controls.userId.hasError('required') && (
+                      caseForm.controls.userId.dirty || caseForm.controls.userId.touched ||
+                      (!caseForm.controls.userId.valid && submittedForm))">This
+                  field is required.</small>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-3 col-lg-4">
+              </div>
+
+            </div>
+          </div>
+          <div class="box-header with-border">
+            <h3 class="box-title">ROSTER </h3>
+          </div>
+          <div class="box-body">
+            <div class="table-responsive">
+              <table class="table">
+                <tbody>
+                  <tr>
+                    <td><label>Court Case No </label>
+                      <input type="text" class="form-control" placeholder="Enter ...">
+                    </td>
+                    <td><label>Case No.</label>
+                      {{caseNo}}</td>
+                    <td><label>Case Title</label>
+                      <input type="text" class="form-control" placeholder="Enter ..." formControlName="caseTitle"
+                        [attr.disabled]="viewMode ? '' : null">
+
+                      <small class="text-danger" *ngIf="caseForm.controls.caseTitle.hasError('required') && (
+                      caseForm.controls.caseTitle.dirty || caseForm.controls.caseTitle.touched ||
+                      (!caseForm.controls.caseTitle.valid && submittedForm))">This
+                        field is required.</small>
+
+                    </td>
+                    <td><label>Case Type </label>
+                      <select class="form-control" formControlName="caseType">
+                        <option>--Select--</option>
+                        <option>CIVIL</option>
+                        <option>CRIMINAL </option>
+                        <option>TAX</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4">
+                      <label>Case Description </label>
+                      <textarea class="form-control" formControlName="caseDescription" rows="" placeholder="Enter ..."></textarea>
+                    </td>
+
+                  </tr>
+
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+          <!-- <div class="box-footer">
+            <button type="submit" (click)="caseSubmit()" class="btn btn-primary pull-right">Creat Case</button>
+          </div> -->
+          <div class="box box-warning">
+            <div class="box-body">
+              <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                  <button type="submit" class="btn btn-primary pull-right" (click)='caseCorfirmation()' data-toggle="modal"
+                    data-target="#saveIntent" [attr.disabled]="viewMode ? '' : null">Create Case</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body box-info" *ngIf="showMsg" style="margin-top: 15px;">
+          <span style="color: green;font-weight: bold;font-size: 18px;" *ngIf="mes!=''">&nbsp; {{mes}}</span>
+          <span style="color: red;font-weight: bold;font-size: 18px;" *ngIf="mes1!=''">&nbsp; {{mes1}}</span>
+        </div>
+     
+    </form>
+    
+      <div class="box-body bottom-height">
+        <div class="box">
+          <div class="box-body">
+            <div class="nav-tabs-custom">
+              <ul class="nav nav-tabs">
+                <li class="active"><a href="#tab_1" data-toggle="tab">Case Details</a></li>
+                <li><a href="#tab_2" data-toggle="tab">Case Folder</a></li>
+                <li><a href="#tab_3" data-toggle="tab" (click)="assignTeamEditList()">Assign Team </a></li>
+                <li><a href="#tab_4" data-toggle="tab">Partner </a></li>
+                <li><a href="#tab_5" data-toggle="tab" (click)="insChatBoxList()">Instruction Chatbox </a></li>
+              </ul>
+              <div class="tab-content">
+                <form [formGroup]="caseDetailForm">
+                  <div class="tab-pane active" id="tab_1">
+                  
+                  <div>
+
+                    <div class="box-header">
+                      <h3 class="box-title"> Case Details</h3>
+                    </div>
+
+                    <div class="table-responsive">
+                      <table class="table">
+                        <tbody>
+                          <!-- <tr>
+                            <td width="150">Case Type</td>
+                            <td>
+                              <select name="selectedQuantity" id="aantal" class="form-control"
+                                formControlName="caseType" [attr.disabled]="viewMode ? '' : null">
+                                <option value=""><strong>Enter ...</strong></option>
+                                <option *ngFor="let opt of caseType" [value]="opt.caseTypeId">
+                                  <strong>{{opt.caseType}}</strong>
+                                </option>
+                              </select>
+
+                              <!-- <input type="text" class="form-control" placeholder="Enter ..."> -->
+                              <!-- <small class="text-danger" *ngIf="caseForm.controls.caseType.hasError('required') && (
+                            caseForm.controls.caseType.dirty || caseForm.controls.caseType.touched ||
+                            (!caseForm.controls.caseType.valid && submittedForm))">This
+                                field is required.</small>
+                            </td>
+                          </tr>  -->
+                          <tr>
+                            <td width="150">Court</td>
+                            <td><input type="text" class="form-control" placeholder="Enter ..."
+                                formControlName="caseCourt" [attr.disabled]="viewMode ? '' : null">
+                              <!-- <small class="text-danger" *ngIf="caseForm.controls.caseCourt.hasError('required') && (
+                            caseForm.controls.caseCourt.dirty || caseForm.controls.caseCourt.touched ||
+                            (!caseForm.controls.caseCourt.valid && submittedForm))">This
+                                field is required.</small> -->
+                            </td>
+                          </tr>
+                          <tr>
+                            <td width="150">Next Date</td>
+                            <td>
+                              <div class="input-group date">
+                                <div class="input-group-addon"> <i class="fa fa-calendar"></i> </div>
+                                <input type="text" class="form-control pull-right xx" id="datepicker"
+                                  placeholder="00/00/0000" formControlName="nextDate">
+                              </div>
+
+                              <!-- <small class="text-danger" *ngIf="caseForm.controls.nextDate.hasError('required') && (
+                            caseForm.controls.nextDate.dirty || caseForm.controls.nextDate.touched ||
+                            (!caseForm.controls.nextDate.valid && submittedForm))">This
+                                field is required.</small> -->
+
+                            </td>
+                          </tr>
+                          <tr>
+                            <td width="150">Stage of Case</td>
+                            <td><textarea class="form-control" rows="" placeholder="Enter ..."
+                                formControlName="stageOfCase" [attr.disabled]="viewMode ? '' : null"></textarea>
+
+
+                              <!-- <small class="text-danger" *ngIf="caseForm.controls.stageOfCase.hasError('required') && (
+                            caseForm.controls.stageOfCase.dirty || caseForm.controls.stageOfCase.touched ||
+                            (!caseForm.controls.stageOfCase.valid && submittedForm))">This
+                                field is required.</small> -->
+                            </td>
+                          </tr>
+                          <tr>
+                            <td width="150">Status</td>
+                            <td><textarea class="form-control" rows="" placeholder="Enter ..."
+                                formControlName="statussOfCase" [attr.disabled]="viewMode ? '' : null"></textarea>
+                              <!-- <small class="text-danger" *ngIf="caseForm.controls.statussOfCase.hasError('required') && (
+                            caseForm.controls.statussOfCase.dirty || caseForm.controls.statussOfCase.touched ||
+                            (!caseForm.controls.statussOfCase.valid && submittedForm))">This
+                                field is required.</small> -->
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+
+                  </div>
+                  <div>
+                    <div class="box-header">
+                      <h3 class="box-title"> History of case hearing</h3>
+                    </div>
+
+                    <div class="table-responsive" *ngIf="!viewMode">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th width="250">Judge</th>
+                            <th width="50">Dates </th>
+                            <th width="130" style="text-align: center;">Orders (upload documents)</th>
+                            <th width="20" style="text-align: center;">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let hearingDtlVo of t.controls; let i=index" [formGroup]="hearingDtlVo">
+
+                            <td>
+                              <input type=" text" class="form-control" placeholder="Enter ..."
+                                formControlName="hearingJudje">
+                              <!-- <small class="text-danger" *ngIf="hearingDtlVo.controls.hearingJudje.hasError('required') && (
+                            hearingDtlVo.controls.hearingJudje.dirty || hearingDtlVo.controls.hearingJudje.touched ||
+                            (!hearingDtlVo.controls.hearingJudje.valid && submittedForm))">
+                                This field is required.
+                              </small> -->
+                            </td>
+                            <td>
+                              <div class="input-group date">
+                                <div class="input-group-addon" [owlDateTimeTrigger]="dt"> <i class="fa fa-calendar"></i>
+                                </div>
+
+                                <input [owlDateTimeTrigger]="dt" [owlDateTime]="dt" type="text"
+                                  class="form-control pull-right" id="datepicker" placeholder="00/00/0000"
+                                  formControlName="hearingDate" (keyup.enter)="OnInput($event)"
+                                  (focusout)="OnInput($event)" (ngModelChange)="onChange($event)">
+                              </div>
+                              <owl-date-time #dt [pickerType]="'calendar'"></owl-date-time>
+
+
+                              <!-- <small class="text-danger" *ngIf="hearingDtlVo.controls.hearingDate.hasError('required') && (
+                            hearingDtlVo.controls.hearingDate.dirty || hearingDtlVo.controls.hearingDate.touched ||
+                            (!hearingDtlVo.controls.hearingDate.valid && submittedForm))">
+                                This field is required.
+                              </small> -->
+
+                            </td>
+                            <td align="center">
+                              <div id="drop-zone" class="btn btn-info" *ngIf="!viewMode">
+                                <div id="clickHere"><i class="fa fa-upload"></i>
+                                  <input type="file" name="file" id="file" formControlName="hearingOrder"
+                                    (change)="historyFileInput($event.target.files, i)" />
+                                </div>
+                              </div>
+
+
+                              <div id="drop-zone" class="btn btn-danger" *ngIf="!viewMode">
+                                <div id="clickHere"><i class="fa fa-trash"></i>
+                                  <input type="buton" name="delImg" id="file" />
+                                </div>
+                              </div>
+                            </td>
+                            <td align="center" *ngIf="!viewMode">
+
+                              <!-- {{ t.value[t.length-1].hearingDate }} -->
+                              <button *ngIf="i == (t.length-1)" (click)="addSkills()" type="button"
+                                class="btn btn-success">
+                                <i class="fa fa-plus" aria-hidden="true"></i>
+                              </button>
+
+                              <button (click)="removeSkill(i)" *ngIf="i>0" type="button" class="btn btn-danger">
+                                <i class="fa fa-minus" aria-hidden="true"></i>
+                              </button>
+                            </td>
+
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+
+                    <div class="table-responsive" *ngIf="viewMode==true">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th width="250">Judge {{viewMode}}</th>
+                            <th width="50">Dates </th>
+                            <th width="130" style="text-align: center;">Orders (upload documents)</th>
+                            <th width="20" style="text-align: center;">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let val of caseHearingList; let i=index">
+                            <td>
+                              <strong>{{val.hearingJudje}}</strong>
+                            </td>
+                            <td>
+                              <strong>{{val.hearingDate}}</strong>
+                            </td>
+                            <td>
+                              <strong>
+                                <!-- <div id="drop-zone" class="btn btn-default"> -->
+                                <div id="clickHere" *ngIf="val.hearingOrder !=''">
+                                  <a href="{{val.hearingOrder !=''?val.hearingOrder:'#'}}"
+                                    target="_blank">{{val.hearingOrder !=''?val.hearingOrder:'NA'}}</a>
+                                </div>
+                                <a *ngIf="val.hearingOrder ==''" href="#">NA</a>
+                                <!-- </div> -->
+                              </strong>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+
+
+                  </div>
+                  <div class="box-footer">
+                    <button type="submit" class="btn btn-primary" (click)="caseDetailSubmit()">Save Case
+                      Details</button>
+                  </div>
+                  </div>
+                </form>
+                <div class="tab-pane" id="tab_2">
+                  <div class="treefolder">
+                    <div class="table-responsive">
+                      <ul id="myUL">
+                        <li><span class="caret">Client Account (Client File)<b> **Click to open</b></span>
+                          <ul class="nested">
+                            <li><span class="caret">Financial</span>
+                              <ul class="nested">
+                                <li><span class="caret">Fee Agreement</span>
+                                  <div id="drop-zone" class="btn btn-default" *ngIf="!viewMode">
+                                    <div id="clickHere"><i class="fa fa-upload"></i>
+                                      <input type="file" name="file" id="file"
+                                        (change)="handleFileInput($event.target.files,'financialfeeagreement')" />
+                                    </div>
+                                  </div>
+
+                                  <div class="list-group" *ngFor="let opt of caseDocList['financialfeeagreement']">
+
+                                    <div class="row">
+
+                                      <div class="col-md-6">
+                                        <a class="list-group-item" href="{{opt.pathInS3}}"
+                                          target="_blank">{{opt.docName}}
+                                        </a>
+                                      </div>
+                                      <div class="col-md-1">
+                                        <div id="drop-zone" class="btn btn-default" *ngIf="editMode">
+                                          <div id="clickHere"><i class="fa fa-trash"></i>
+                                            <input type="buton" name="delImg" id="file"
+                                              (click)="removeDoc(opt.userId, opt.caseNo, opt.docId, opt.docType, opt.Hearing)" />
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+
+
+                                  </div>
+
+                                </li>
+                                <li><span class="caret">Paid Invoices</span>
+                                  <div id="drop-zone" class="btn btn-default" *ngIf="!viewMode">
+                                    <div id="clickHere"><i class="fa fa-upload"></i>
+                                      <input type="file" name="file" id="file"
+                                        (change)="handleFileInput($event.target.files,'financialpaidinvoices')" />
+                                    </div>
+                                  </div>
+
+
+                                  <div class="list-group" *ngFor="let opt of caseDocList['financialpaidinvoices']">
+                                    <div class="row">
+
+                                      <div class="col-md-6"> <a class="list-group-item" href="{{opt.pathInS3}}"
+                                          target="_blank">{{opt.docName}}
+                                        </a>
+                                      </div>
+                                      <div class="col-md-1">
+                                        <div id="drop-zone" class="btn btn-default" *ngIf="editMode">
+                                          <div id="clickHere"><i class="fa fa-trash"></i>
+                                            <input type="buton" name="delImg" id="file"
+                                              (click)="removeDoc(opt.userId, opt.caseNo, opt.docId, opt.docType, opt.Hearing)" />
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+
+
+                                  </div>
+
+
+                                </li>
+                                <li><span class="caret">Pending Invoices</span>
+                                  <div id="drop-zone" class="btn btn-default" *ngIf="!viewMode">
+                                    <div id="clickHere"><i class="fa fa-upload"></i>
+                                      <input type="file" name="file" id="file"
+                                        (change)="handleFileInput($event.target.files,'financialpendinginvoices')" />
+                                    </div>
+                                  </div>
+
+                                  <div class="list-group" *ngFor="let opt of caseDocList['financialpendinginvoices']">
+                                    <div class="row">
+
+                                      <div class="col-md-6"> <a class="list-group-item" href="{{opt.pathInS3}}"
+                                          target="_blank">{{opt.docName}}
+                                        </a></div>
+                                      <div class="col-md-1">
+                                        <div id="drop-zone" class="btn btn-default" *ngIf="editMode">
+                                          <div id="clickHere"><i class="fa fa-trash"></i>
+                                            <input type="buton" name="delImg" id="file"
+                                              (click)="removeDoc(opt.userId, opt.caseNo, opt.docId, opt.docType, opt.Hearing)" />
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+
+
+                                  </div>
+
+                                </li>
+                              </ul>
+                            </li>
+
+                            <li><span class="caret">Case Folder</span>
+                              <ul class="nested">
+                                <li><span class="caret">Case Documents</span>
+                                  <ul class="nested">
+                                    <li><span class="caret">Documents</span>
+                                      <div id="drop-zone" class="btn btn-default" *ngIf="!viewMode">
+                                        <div id="clickHere"><i class="fa fa-upload"></i>
+                                          <input type="file" name="file" id="file"
+                                            (change)="handleFileInput($event.target.files,'rostercasedocuments')" />
+                                        </div>
+                                      </div>
+
+
+                                      <div class="list-group" *ngFor="let opt of caseDocList['rostercasedocuments']">
+
+                                        <div class="row">
+
+                                          <div class="col-md-6"> <a class="list-group-item" href="{{opt.pathInS3}}"
+                                              target="_blank">{{opt.docName}}
+                                            </a></div>
+                                          <div class="col-md-1">
+                                            <div id="drop-zone" class="btn btn-default" *ngIf="editMode">
+                                              <div id="clickHere"><i class="fa fa-trash"></i>
+                                                <input type="buton" name="delImg" id="file"
+                                                  (click)="removeDoc(opt.userId, opt.caseNo, opt.docId, opt.docType, opt.Hearing)" />
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+
+
+                                      </div>
+
+
+                                    </li>
+                                    <li><span class="caret">Pleadings</span>
+                                      <div id="drop-zone" class="btn btn-default" *ngIf="!viewMode">
+                                        <div id="clickHere"><i class="fa fa-upload"></i>
+                                          <input type="file" name="file" id="file"
+                                            (change)="handleFileInput($event.target.files,'rostercasedocumentspleadings')" />
+                                        </div>
+                                      </div>
+
+                                      <div class="list-group"
+                                        *ngFor="let opt of caseDocList['rostercasedocumentspleadings']">
+                                        <div class="row">
+
+                                          <div class="col-md-6"> <a class="list-group-item" href="{{opt.pathInS3}}"
+                                              target="_blank">{{opt.docName}}
+                                            </a></div>
+                                          <div class="col-md-1">
+                                            <div id="drop-zone" class="btn btn-default" *ngIf="editMode">
+                                              <div id="clickHere"><i class="fa fa-trash"></i>
+                                                <input type="buton" name="delImg" id="file"
+                                                  (click)="removeDoc(opt.userId, opt.caseNo, opt.docId, opt.docType, opt.Hearing)" />
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+
+                                      </div>
+
+                                    </li>
+                                    <li><span class="caret">Research</span>
+                                      <div id="drop-zone" class="btn btn-default" *ngIf="!viewMode">
+                                        <div id="clickHere"><i class="fa fa-upload"></i>
+                                          <input type="file" name="file" id="file"
+                                            (change)="handleFileInput($event.target.files,'rostercasedocumentsresearch')" />
+                                        </div>
+                                      </div>
+
+                                      <div class="list-group"
+                                        *ngFor="let opt of caseDocList['rostercasedocumentsresearch']">
+
+                                        <div class="row">
+
+                                          <div class="col-md-6"> <a class="list-group-item" href="{{opt.pathInS3}}"
+                                              target="_blank">{{opt.docName}}
+                                            </a></div>
+                                          <div class="col-md-1">
+                                            <div id="drop-zone" class="btn btn-default" *ngIf="editMode">
+                                              <div id="clickHere"><i class="fa fa-trash"></i>
+                                                <input type="buton" name="delImg" id="file"
+                                                  (click)="removeDoc(opt.userId, opt.caseNo, opt.docId, opt.docType, opt.Hearing)" />
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+
+
+                                      </div>
+
+
+                                    </li>
+                                  </ul>
+                                </li>
+                                <li><span class="caret">Case Details </span>
+                                  <div id="drop-zone" class="btn btn-default" *ngIf="!viewMode">
+                                    <div id="clickHere"><i class="fa fa-upload"></i>
+                                      <input type="file" name="file" id="file"
+                                        (change)="handleFileInput($event.target.files,'rostercasedetails')" />
+                                    </div>
+                                  </div>
+
+                                  <div class="list-group" *ngFor="let opt of caseDocList['rostercasedetails']">
+                                    <div class="row">
+
+                                      <div class="col-md-6"> <a class="list-group-item" href="{{opt.pathInS3}}"
+                                          target="_blank">{{opt.docName}}
+                                        </a></div>
+                                      <div class="col-md-1">
+                                        <div id="drop-zone" class="btn btn-default" *ngIf="editMode">
+                                          <div id="clickHere"><i class="fa fa-trash"></i>
+                                            <input type="buton" name="delImg" id="file"
+                                              (click)="removeDoc(opt.userId, opt.caseNo, opt.docId, opt.docType, opt.Hearing)" />
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+
+
+                                  </div>
+
+                                </li>
+
+                              </ul>
+                            </li>
+
+
+
+                          </ul>
+                        </li>
+                      </ul>
+                      <div class="clearfix"></div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="tab-pane" id="tab_3">
+                  <form [formGroup]="assignTeamForm">
+                    <div>
+                      <div class="table-responsive">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Member Type</th>
+                              <th>Member Name</th>
+                              <th>Privilege</th>
+                              <th width="100">Action</th>
+                            </tr>
+                          </thead>
+                          <tbody formArrayName="TeamForms">
+
+                            <tr *ngFor="let team of TeamForms().controls; let teamIndex=index"
+                              [formGroupName]="teamIndex">
+                              <td>
+                                <input type="hidden" name="caseNo" formControlName="caseNo">
+                                <select name="memberUserId" id="aantal" class="form-control"
+                                  formControlName="memberUserId">
+                                  <option value=""><strong>--Select--</strong></option>
+                                  <option *ngFor="let opt of clientName" [value]="opt.userId">
+                                    <strong>{{opt.firstName}} {{opt.lastName}}</strong>
+                                  </option>
+
+                                </select>
+                                <!-- <small class="text-danger" *ngIf="team.controls.memberUserId.hasError('required') && (
+                            team.controls.memberUserId.dirty || team.controls.memberUserId.touched ||
+                            (!team.controls.memberUserId.valid && subAssignTeamForm))">This
+                                  field is required.</small> -->
+
+                              </td>
+                              <td>
+                                <select name="clientUserId" id="aantal" class="form-control"
+                                  formControlName="clientUserId">
+                                  <option value=""><strong>--Select--</strong></option>
+                                  <option *ngFor="let opt of memberName" [value]="opt.clientUserId">
+                                    <strong>{{opt.clientName}}</strong>
+                                  </option>
+                                </select>
+                              </td>
+                              <td>
+
+                                <button type="button" class="btn btn-primary" data-toggle="modal"
+                                  data-target="#privilegemyModal" (click)="privilegemyModal(teamIndex)">Assign
+                                  Privilege</button>
+                                <!-- Modal -->
+                                <div id="privilegemyModal{{teamIndex}}" class="modal fade" role="dialog">
+                                  <div class="modal-dialog">
+
+                                    <!-- Modal content-->
+                                    <div class="modal-content">
+                                      <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Assign Privilege</h4>
+                                      </div>
+                                      <div class="modal-body">
+
+                                        <div class="table-responsive">
+                                          <table class="table">
+                                            <thead>
+                                              <tr>
+                                                <th>Folder</th>
+                                                <th>Upload</th>
+                                                <th>Delete</th>
+                                                <th>View</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody formArrayName="permission">
+                                              <tr
+                                                *ngFor="let perimission of teamPermissions(teamIndex).controls; let
+                                                                                                    permissionIndex=index"
+                                                [formGroupName]="permissionIndex">
+                                                <td>
+                                                  <input class="form-control" type="hidden" placeholder="folder name"
+                                                    formControlName="id">
+
+                                                  <input class="form-control" type="text" placeholder="folder name"
+                                                    formControlName="folderName" readonly>
+                                                </td>
+                                                <td>
+                                                  <input type="checkbox" value="upload" formControlName="upload">
+                                                </td>
+                                                <td>
+                                                  <input type="checkbox" value="delete" formControlName="delete">
+                                                </td>
+                                                <td>
+                                                  <input type="checkbox" value="view" formControlName="view">
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                        </div>
+
+                                      </div>
+                                      <div class="modal-footer">
+                                        <button type="button" class="btn btn-primary pull-left"
+                                          (click)="privilegemyModal(teamIndex,'hide')">Submit</button>
+                                        <button type="button" class="btn btn-default pull-right"
+                                          data-dismiss="modal">Close</button>
+                                      </div>
+                                    </div>
+
+                                  </div>
+                                </div>
+
+                              </td>
+                              <td>
+                                <button *ngIf="teamIndex==(TeamForms().length-1)" type="button" class="btn btn-success"
+                                  (click)="addTeam(teamIndex)">
+                                  <i class="fa fa-plus" aria-hidden="true"></i>
+                                </button>
+
+                                <button *ngIf="teamIndex>0" type="button" class="btn btn-danger"
+                                  (click)="removeTeam(teamIndex)">
+                                  <i class="fa fa-minus" aria-hidden="true"></i>
+                                </button>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+
+                      </div>
+                      <!-- <div class="box-footer">
+                        <button type="submit" class="btn btn-primary" (click)="assignTeamSubmit()">Assign Team </button>
+                      </div> -->
+                    </div>
+                  </form>
+
+                  <!----/Edit and listing section/------->
+
+                  <form [formGroup]="assignTeamEditForm">
+                    <div>
+                      <div class="table-responsive">
+                        <table class="table" datatable [dtOptions]="teamDtOptions" [dtTrigger]="teamTrigger">
+                          <thead class="text-left">
+                            <tr>
+                              <th></th>
+                              <th></th>
+                              <th></th>
+                              <th width="100"></th>
+                            </tr>
+                          </thead>
+                          <tbody formArrayName="TeamEditForms" class="text-left">
+                            <tr *ngFor="let team of TeamListingEditForms().controls; let teamIndex=index"
+                              [formGroupName]="teamIndex">
+                              <!-- <div [formGroupName]="teamIndex"> -->
+
+                              <td>
+                                <input type="hidden" name="caseNo" formControlName="caseNo">
+
+
+                                <select name="memberUserId" id="aantal" class="form-control"
+                                  formControlName="memberUserId"
+                                  [attr.disabled]="(assignTeamList[teamIndex].disabled) ? '' : null">
+                                  <option value=""><strong>--Select--</strong></option>
+                                  <option *ngFor="let opt of clientName" [value]="opt.userId">
+                                    <strong>{{opt.firstName}} {{opt.lastName}}</strong>
+                                  </option>
+
+                                </select>
+                                <!-- <small class="text-danger"
+                                  *ngIf="team.controls.memberUserId.hasError('required') && (
+                                                            team.controls.memberUserId.dirty || team.controls.memberUserId.touched ||
+                                                            (!team.controls.memberUserId.valid && subAssignTeamForm))">This
+                                  field is required.</small> -->
+
+                              </td>
+                              <td>
+                                <select name="clientUserId" id="aantal" class="form-control"
+                                  formControlName="clientUserId" [attr.disabled]="(assignTeamList[teamIndex].disabled) ?
+                                  '' : null">
+                                  <option value=""><strong>--Select--</strong></option>
+                                  <option *ngFor="let opt of memberName" [value]="opt.clientUserId">
+                                    <strong>{{opt.clientName}}</strong>
+                                  </option>
+                                </select>
+
+
+                                <!-- <small class="text-danger" *ngIf="team.controls.clientUserId.hasError('required') && (
+                              team.controls.clientUserId.dirty || team.controls.clientUserId.touched ||
+                              (!team.controls.clientUserId.valid && subAssignTeamForm))">This
+                                  field is required.</small> -->
+                              </td>
+                              <td>
+
+                                <button [attr.disabled]="(assignTeamList[teamIndex].disabled) ? '' : null" type="button"
+                                  class="btn btn-primary" data-toggle="modal" data-target="#privilegemyEditModal"
+                                  (click)="privilegemyEditModal(teamIndex)">Assign
+                                  Privilege</button>
+                                <!-- Modal -->
+                                <div id="privilegemyEditModal{{teamIndex}}" class="modal fade" role="dialog">
+                                  <div class="modal-dialog">
+
+                                    <!-- Modal content-->
+                                    <div class="modal-content">
+                                      <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Assign Privilege</h4>
+                                      </div>
+                                      <div class="modal-body">
+
+                                        <div class="table-responsive">
+                                          <table class="table">
+                                            <thead>
+                                              <tr>
+                                                <th>Folder</th>
+                                                <th>Upload</th>
+                                                <th>Delete</th>
+                                                <th>View</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody formArrayName="permission">
+                                              <tr
+                                                *ngFor="let perimission of teamListingEditFormPermissions(teamIndex).controls; let
+                                                                                                    permissionIndex=index"
+                                                [formGroupName]="permissionIndex">
+                                                <td>
+                                                  <input class="form-control" type="hidden" placeholder="folder name"
+                                                    formControlName="id">
+
+                                                  <input class="form-control" type="text" placeholder="folder name"
+                                                    formControlName="folderName" readonly>
+                                                </td>
+                                                <td>
+                                                  <input type="checkbox" value="upload" formControlName="upload">
+                                                </td>
+                                                <td>
+                                                  <input type="checkbox" value="delete" formControlName="delete">
+                                                </td>
+                                                <td>
+                                                  <input type="checkbox" value="view" formControlName="view">
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                        </div>
+
+                                      </div>
+                                      <div class="modal-footer">
+                                        <button type="button" class="btn btn-primary pull-left"
+                                          (click)="privilegemyEditModal(teamIndex,'hide')">Submit</button>
+                                        <button type="button" class="btn btn-default pull-right"
+                                          data-dismiss="modal">Close</button>
+                                      </div>
+                                    </div>
+
+                                  </div>
+                                </div>
+
+                              </td>
+                              <td>
+                                <button type="button" class="btn btn-success" (click)="editTeam(teamIndex)">
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </button>
+
+                                <button type="button" class="btn btn-danger">
+                                  <i class="fa fa-trash" aria-hidden="true"></i>
+                                </button>
+                              </td>
+                            </tr>
+
+                          </tbody>
+                        </table>
+
+                      </div>
+                      <div class="box-footer">
+                        <button [attr.disabled]="(btnSppiner) ? '' : null" type="submit" class="btn btn-primary"
+                          (click)="assignTeamSubmit()">
+                          <i class="fa fa-spinner fa-spin" *ngIf="btnSppiner"></i>
+                          Assign Team
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="tab-pane" id="tab_4">
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Type</th>
+                          <th>Name</th>
+                          <th>Phone</th>
+                          <th>E-mail</th>
+                          <th align="center" width="130">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+
+                        <tr>
+                          <td>
+                            <select class="form-control">
+                              <option>--Select--</option>
+                              <option>option 1</option>
+                              <option>option 2</option>
+                              <option>option 3</option>
+                              <option>option 4</option>
+                              <option>option 5</option>
+                            </select>
+                          </td>
+                          <td><input type="text" class="form-control" placeholder="Enter Name ..."></td>
+                          <td><input type="tel" class="form-control" id="inputEmail3" placeholder="Enter Phone ...">
+                          </td>
+                          <td><input type="email" class="form-control" id="inputEmail3" placeholder="Enter Email ...">
+                          </td>
+                          <td>
+                            <button type="button" class="btn btn-success"><i class="fa fa-plus"
+                                aria-hidden="true"></i></button>
+                            <button type="button" class="btn btn-danger"><i class="fa fa-trash"
+                                aria-hidden="true"></i></button>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>T1</td>
+                          <td>N1</td>
+                          <td>P1</td>
+                          <td>E1</td>
+                          <td>
+                            <!-- <button type="button" class="btn btn-success"><i class="fa fa-plus" aria-hidden="true"></i></button> -->
+                            <button type="button" class="btn btn-danger"><i class="fa fa-trash"
+                                aria-hidden="true"></i></button>
+                          </td>
+                        </tr>
+
+
+
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="box-footer">
+                    <button type="submit" class="btn btn-primary">Save Partner</button>
+                  </div>
+                </div>
+
+
+                <div class="tab-pane" id="tab_5">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 rolebox1">
+                      <button type="button" class="btn btn-primary pull-right Role" data-toggle="modal"
+                        data-target="#myModal" (click)="displayInsFormModal()">Add Instruction</button>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                      <div class="table-responsive">
+                        <table class="table" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>Date Time</th>
+                              <th>From</th>
+                              <th>To</th>
+                              <th>Instruction</th>
+                              <th>Reply</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+
+
+                            <tr *ngFor="let val of conversationList; let i=index">
+                              <td>
+                                {{val.sl}}
+                              </td>
+                              <td>
+                                {{val.msgDateTime}}
+                              </td>
+                              <td>
+                                {{val.fromUserEmailId}}
+                              </td>
+                              <td>
+                                {{val.toUserEmailId}}
+                              </td>
+                              <td>
+                                {{val.msgContent}}
+                              </td>
+                              <td>
+
+                                <button (click)="displayInsFormModal(val.id)" data-toggle="modal" data-target="#myModal"
+                                  type="button" class="btn btn-success">
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </button>
+
+                                <button (click)="deleteSingleConversation(val.id)" type="button" class="btn btn-danger">
+                                  <i class="fa fa-trash" aria-hidden="true"></i>
+                                </button>
+
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+
+      </div>
+
+  
+
+
+    <!-- Modal start -->
+    <div class="modal fade in" id="saveIntent" role="dialog" *ngIf="modalDisplay">
+      <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">Confirm to Save case</h4>
+          </div>
+          <div class="modal-body">
+            <p>Are you sure want to save this case?</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal" (click)="caseSubmit()">Yes</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal end -->
+
+    <!-- Modal -->
+    <div id="myModal" class="modal fade" role="dialog" *ngIf="insFormModal">
+      <div class="modal-dialog">
+
+        <!-- Modal content-->
+
+        <form [formGroup]="insChatForm">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal">&times;</button>
+              <h4 class="modal-title">Instruction Chatbox</h4>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>To</label>
+                    <!-- formControlName="userId" -->
+                    <select name="selectedQuantity" id="aantal" class="form-control" formControlName="toUser">
+                      <option value=""><strong>select name</strong></option>
+                      <option *ngFor="let opt of clientName let i=index;" [value]="i">
+                        <strong>{{opt.emailId}}</strong>
+                      </option>
+                    </select>
+
+
+                    <small class="text-danger" *ngIf="insChatForm.controls.toUser.hasError('required') && (
+                            insChatForm.controls.toUser.dirty || insChatForm.controls.toUser.touched ||
+                            (!insChatForm.controls.toUser.valid && subInsChatForm))">This
+                      field is required.</small>
+
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                  <div class="form-group">
+                    <label>Type</label>
+                    <select name="selectedQuantity" id="aantal" class="form-control" formControlName="msgType">
+                      <option value=""><strong>Enter ...</strong></option>
+                      <option *ngFor="let opt of insMsgChatType" [value]="opt.msgTypeId">
+                        <strong>{{opt.caseType}}</strong>
+                      </option>
+                    </select>
+
+                    <small class="text-danger" *ngIf="insChatForm.controls.msgType.hasError('required') && (
+                            insChatForm.controls.msgType.dirty || insChatForm.controls.msgType.touched ||
+                            (!insChatForm.controls.msgType.valid && subInsChatForm))">This
+                      field is required.</small>
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                  <div class="form-group">
+                    <label>Message </label>
+                    <textarea class="form-control" rows="" placeholder="Enter ..."
+                      formControlName="msgContent"></textarea>
+
+                    <small class="text-danger" *ngIf="insChatForm.controls.msgContent.hasError('required') && (
+                            insChatForm.controls.msgContent.dirty || insChatForm.controls.msgContent.touched ||
+                            (!insChatForm.controls.msgContent.valid && subInsChatForm))">This
+                      field is required.</small>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary pull-left" (click)="postInsChat()">Send </button>
+              <button type="button" class="btn btn-default pull-right" data-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Modal -->
+
+
+
+  </section>
+</div>

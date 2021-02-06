@@ -1,0 +1,103 @@
+<div class="content-wrapper">
+
+  <!-- <section class="content-header">
+    <h1> Client Management <small> </small> </h1>
+    <ol class="breadcrumb">
+      <li><i class="fa fa-user"></i> Client Management </li>
+    </ol>
+  </section>	  -->
+
+
+
+
+  <div class="content">
+
+    <div class="box-header with-border">
+      <div class="box-header-icon"><i class="fa fa-user"></i> </div>
+        <h3 class="box-title">Client Management</h3>
+    </div>
+
+
+
+    <div class="box-body">
+      <div class="box bottom-height">
+        <div class="box-body">
+      <div class="row">
+        <!-- <div class="col-xs-6 col-sm-10 col-md-10 col-lg-10 "> </div> -->
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 rolebox1">
+          <a [routerLink]="['/clientprofile']" routerLinkActive="router-link-active" > 
+          <button type="button" class="btn btn-primary pull-right Role" >Invite New Client</button>
+          </a>
+          
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="col-xs-12 col-sm-9 col-md-10 col-lg-10"></th>
+                  <th class="col-xs-12 col-sm-3 col-md-2 col-lg-2"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of userlist">
+                  <td> {{item.firstName}} </td>
+                  <td>
+                    <div class="pull-right"> 
+                      <a [routerLink]="['/clientprofile','view']" routerLinkActive="router-link-active" >
+                      <button type="button" class="btn btn-primary"><i class="fa fa-eye"
+                          aria-hidden="true"></i></button>
+                      </a>
+                      <a [routerLink]="['/clientprofile',item.userId,item.userType]" routerLinkActive="router-link-active" >
+                      <button type="button" class="btn btn-success"><i class="fa fa-pencil-square-o"
+                          aria-hidden="true"></i></button>
+                      </a>
+                      <!-- <button type="button" class="btn btn-danger"><i class="fa fa-trash-o"
+                          aria-hidden="true" (click)="deleteCorfirmation(item.userId)" data-toggle="modal" data-target="#saveIntent"></i></button> -->
+                      <a [routerLink]="['/caselist',item.userId]" routerLinkActive="router-link-active" > 
+                        <button type="button" class="btn btn-info pull-right Role"><i class="fa fa-list" aria-hidden="true"></i></button>
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <a [routerLink]="['/dashboard']" routerLinkActive="router-link-active">
+          <button class="btn btn-primary pull-left Back1"> Back </button>
+      </a>
+      </div>
+
+     </div>
+
+        </div>
+       </div>
+    </div>  
+
+  </div>
+  <!-- Modal start -->
+  <div class="modal fade in" id="saveIntent" role="dialog" *ngIf="modalDisplay" >
+    <div class="modal-dialog">
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Confirm to deactivate</h4>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure to deactivate?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal" (click)="deleteData()">Yes</button>
+          <button type="button" class="btn btn-default" data-dismiss="modal">No</button>
+        </div>
+      </div>
+    </div>
+</div>
+<!-- Modal end -->
+</div>
